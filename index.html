@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Xilauli Professional Services (Pty) Ltd | Integrated Facility & Supply Solutions</title>
+  <title>Xilauli Professional Services (Pty) Ltd | Integrated Facility &amp; Supply Solutions</title>
   <link rel="icon" href="data:," />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -26,6 +26,9 @@
       --mint-soft: #E9F7F4;
       --amber-gold: #F59E0B;
       --amber-deep: #D97706;
+      --brand-red: #DC2626;
+      --brand-blue: #0284C7;
+      --brand-green: #16A34A;
       --ink-dark: #0F172A;
       --ink-body: #334155;
       --ink-muted: #64748B;
@@ -87,7 +90,7 @@
       position: sticky;
       top: 0;
       z-index: 1000;
-      background: rgba(255, 255, 255, 0.94);
+      background: rgba(255, 255, 255, 0.96);
       backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border-soft);
     }
@@ -96,35 +99,20 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      height: 76px;
+      height: 78px;
       gap: 16px;
     }
 
     .brand-link {
       display: flex;
       align-items: center;
-      gap: 12px;
       flex-shrink: 0;
     }
 
-    .brand-text {
-      display: flex;
-      flex-direction: column;
-      line-height: 1.15;
-    }
-
-    .brand-name {
-      font-size: 0.95rem;
-      font-weight: 800;
-      letter-spacing: 0.03em;
-      color: var(--emerald-main);
-    }
-
-    .brand-sub {
-      font-size: 0.68rem;
-      font-weight: 700;
-      letter-spacing: 0.22em;
-      color: var(--amber-deep);
+    .brand-logo-svg {
+      height: 54px;
+      width: auto;
+      display: block;
     }
 
     .nav-links {
@@ -1007,9 +995,11 @@
       max-width: 380px;
     }
 
-    .footer-brand .brand-name {
+    .footer-brand .footer-title {
       color: #FFFFFF;
       font-size: 1rem;
+      font-weight: 800;
+      letter-spacing: 0.03em;
     }
 
     .footer-brand p {
@@ -1130,7 +1120,7 @@
         display: flex;
         flex-direction: column;
         position: absolute;
-        top: 76px;
+        top: 78px;
         left: 0;
         right: 0;
         background: #FFFFFF;
@@ -1138,6 +1128,10 @@
         padding: 20px 24px;
         gap: 16px;
         box-shadow: var(--shadow-md);
+      }
+
+      .brand-logo-svg {
+        height: 46px;
       }
 
       .gallery-grid,
@@ -1159,27 +1153,27 @@
   <!-- HEADER -->
   <header class="site-header">
     <div class="container nav-inner">
-      <a href="#top" class="brand-link" aria-label="Xilauli Professional Services Home">
-        <svg width="44" height="44" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-          <g fill="#F59E0B">
-            <polygon points="60,10 62.2,15.2 67.8,15.6 63.5,19.3 64.9,24.8 60,21.8 55.1,24.8 56.5,19.3 52.2,15.6 57.8,15.2" />
-            <circle cx="43" cy="19" r="3.4" />
-            <circle cx="77" cy="19" r="3.4" />
-            <circle cx="30" cy="30" r="2.6" />
-            <circle cx="90" cy="30" r="2.6" />
-          </g>
-          <path d="M51 54 C35 45, 20 45, 11 50 C20 55, 34 57, 49 58 Z" fill="#16A085" />
-          <path d="M49 62 C32 58, 17 61, 8 68 C19 70, 34 68, 48 66 Z" fill="#16A085" />
-          <path d="M69 54 C85 45, 100 45, 109 50 C100 55, 86 57, 71 58 Z" fill="#16A085" />
-          <path d="M71 62 C88 58, 103 61, 112 68 C101 70, 86 68, 72 66 Z" fill="#16A085" />
-          <circle cx="60" cy="37" r="8.5" fill="#0D7A63" />
-          <path d="M68 48 C61 48, 53 53, 51 64 C49 75, 55 88, 66 96 C63 85, 61 74, 65 64 C68 57, 72 52, 76 50 C73 48, 70 48, 68 48 Z" fill="#0D7A63" />
-          <path d="M53 55 C46 50, 41 43, 39 36 C45 40, 51 45, 56 51 Z" fill="#16A085" />
+      <a href="#top" class="brand-link" aria-label="Xilauli Professional Services (Pty) Ltd Home">
+        <svg class="brand-logo-svg" viewBox="0 0 430 108" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Xilauli Professional Services (Pty) Ltd logo">
+          <!-- Multi-colored sweeping crescent fins -->
+          <path d="M90 12 C46 18, 18 46, 12 86 C24 56, 50 32, 90 12 Z" fill="#F59E0B" />
+          <path d="M95 22 C54 28, 30 52, 26 88 C36 60, 60 38, 95 22 Z" fill="#DC2626" />
+          <path d="M99 32 C64 38, 44 58, 40 90 C50 66, 70 46, 99 32 Z" fill="#0284C7" />
+          <path d="M103 42 C74 48, 56 66, 54 92 C64 72, 80 54, 103 42 Z" fill="#334155" />
+          <path d="M107 52 C84 58, 70 72, 68 94 C76 76, 90 62, 107 52 Z" fill="#16A34A" />
+          <path d="M111 62 C92 68, 82 78, 82 96 C88 80, 98 70, 111 62 Z" fill="#64748B" />
+
+          <!-- Brand typography -->
+          <text x="120" y="42" fill="#DC2626" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="35" font-weight="800" letter-spacing="1">XILAULI</text>
+          <text x="122" y="64" fill="#DC2626" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="17.5" font-weight="800" letter-spacing="2">PROFESSIONAL</text>
+          <text x="121" y="89" fill="#1E293B" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="25.5" font-weight="800" letter-spacing="1.5">SERVICES</text>
+          <text x="268" y="102" fill="#1E293B" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="13.5" font-weight="800" letter-spacing="0.6">(PTY)LTD</text>
+
+          <!-- Accent underline bar -->
+          <rect x="14" y="100" width="84" height="3.5" rx="1.75" fill="#F59E0B" />
+          <rect x="104" y="100" width="110" height="3.5" rx="1.75" fill="#DC2626" />
+          <rect x="220" y="100" width="196" height="3.5" rx="1.75" fill="#0284C7" />
         </svg>
-        <div class="brand-text">
-          <span class="brand-name">XILAULI PROFESSIONAL</span>
-          <span class="brand-sub">SERVICES</span>
-        </div>
       </a>
 
       <nav aria-label="Main Navigation">
@@ -1495,7 +1489,7 @@
         <div
           class="gallery-card"
           data-full="240416.jpg"
-          data-title="Cleared Corridor & Stump Management"
+          data-title="Cleared Corridor &amp; Stump Management"
           data-desc="Cleared corridor showing treated stumps and open access along the roadway."
         >
           <div class="gallery-thumb">
@@ -1510,7 +1504,7 @@
         <div
           class="gallery-card"
           data-full="240415.jpg"
-          data-title="Site Restoration & Ground Recovery"
+          data-title="Site Restoration &amp; Ground Recovery"
           data-desc="Post-clearing ground view showing reclaimed open terrain and native grass recovery."
         >
           <div class="gallery-thumb">
@@ -1702,7 +1696,7 @@
     <div class="container">
       <div class="footer-top">
         <div class="footer-brand">
-          <div class="brand-name">XILAULI PROFESSIONAL SERVICES (PTY) LTD</div>
+          <div class="footer-title">XILAULI PROFESSIONAL SERVICES (PTY) LTD</div>
           <p>
             Established 2020 · Integrated facility services, landscaping, cleaning, alien invasive plant removal,
             and general supply of goods.
@@ -1931,7 +1925,6 @@
     const AUTO_SPIN = true;
     const STIFFNESS = 2;
     const DAMPING = 0.08;
-    const NOISE_STRENGTH = 0;
 
     function getSize() {
       return {
@@ -2472,4 +2465,3 @@
   </script>
 </body>
 </html>
-
