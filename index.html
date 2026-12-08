@@ -1,1 +1,2475 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Xilauli Professional Services (Pty) Ltd | Integrated Facility & Supply Solutions</title>
+  <link rel="icon" href="data:," />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+      "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+    }
+  }
+  </script>
+
+  <style>
+    :root {
+      --emerald-dark: #095847;
+      --emerald-main: #0D7A63;
+      --mint-accent: #16A085;
+      --mint-soft: #E9F7F4;
+      --amber-gold: #F59E0B;
+      --amber-deep: #D97706;
+      --ink-dark: #0F172A;
+      --ink-body: #334155;
+      --ink-muted: #64748B;
+      --surface-white: #FFFFFF;
+      --surface-light: #F8FAFC;
+      --border-soft: #E2E8F0;
+      --cosmos-bg: #010106;
+      --radius-sm: 10px;
+      --radius-md: 16px;
+      --radius-lg: 24px;
+      --shadow-sm: 0 4px 16px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 12px 32px rgba(13, 122, 99, 0.10);
+      --shadow-lg: 0 20px 45px rgba(15, 23, 42, 0.14);
+      --max-width: 1200px;
+      --transition: 0.25s ease;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      color: var(--ink-body);
+      background-color: var(--surface-white);
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* HEADER / NAVBAR */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 76px;
+      gap: 16px;
+    }
+
+    .brand-link {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.15;
+    }
+
+    .brand-name {
+      font-size: 0.95rem;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      color: var(--emerald-main);
+    }
+
+    .brand-sub {
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      color: var(--amber-deep);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--ink-dark);
+      transition: color var(--transition);
+    }
+
+    .nav-links a:hover {
+      color: var(--emerald-main);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: var(--radius-sm);
+      font-size: 0.92rem;
+      font-weight: 700;
+      border: none;
+      cursor: pointer;
+      transition: transform var(--transition), box-shadow var(--transition), background-color var(--transition), color var(--transition);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--emerald-main), var(--mint-accent));
+      color: #FFFFFF;
+      box-shadow: 0 8px 20px rgba(13, 122, 99, 0.25);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 24px rgba(13, 122, 99, 0.34);
+    }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.12);
+      color: #FFFFFF;
+      border: 1px solid rgba(255, 255, 255, 0.32);
+      backdrop-filter: blur(8px);
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.2);
+      transform: translateY(-2px);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--emerald-main);
+      border: 1.5px solid var(--emerald-main);
+    }
+
+    .btn-outline:hover {
+      background: var(--mint-soft);
+    }
+
+    .btn-sm {
+      padding: 9px 15px;
+      font-size: 0.84rem;
+    }
+
+    .menu-toggle {
+      display: none;
+      background: transparent;
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-sm);
+      padding: 8px 12px;
+      font-size: 1.25rem;
+      color: var(--ink-dark);
+      cursor: pointer;
+    }
+
+    /* HERO SECTION WITH 3D PARTICLE CANVAS */
+    .hero-section {
+      position: relative;
+      min-height: 620px;
+      display: flex;
+      align-items: center;
+      background-color: var(--cosmos-bg);
+      color: #FFFFFF;
+      overflow: hidden;
+      padding: 64px 0;
+    }
+
+    #cosmos-canvas-container {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+    }
+
+    #cosmos-canvas-container canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    .hero-scrim {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      pointer-events: none;
+      background: radial-gradient(circle at 72% 48%, rgba(1, 1, 6, 0.16) 0%, rgba(1, 1, 6, 0.72) 62%, rgba(1, 1, 6, 0.92) 100%);
+      transition: opacity 0.35s ease;
+    }
+
+    .hero-section.cosmos-interactive .hero-scrim {
+      opacity: 0.18;
+    }
+
+    .hero-section.cosmos-interactive .hero-foreground {
+      opacity: 0.12;
+      pointer-events: none;
+    }
+
+    .hero-foreground {
+      position: relative;
+      z-index: 3;
+      width: 100%;
+      transition: opacity 0.35s ease;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 36px;
+      align-items: center;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: rgba(22, 160, 133, 0.22);
+      border: 1px solid rgba(22, 160, 133, 0.45);
+      color: #6EE7B7;
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-bottom: 18px;
+      backdrop-filter: blur(6px);
+    }
+
+    .hero-badge .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--amber-gold);
+    }
+
+    .hero-title {
+      font-size: clamp(2.1rem, 4.2vw, 3.35rem);
+      font-weight: 800;
+      line-height: 1.12;
+      letter-spacing: -0.02em;
+      margin-bottom: 18px;
+      text-shadow: 0 4px 20px rgba(0, 0, 0, 0.55);
+    }
+
+    .hero-title span {
+      color: var(--amber-gold);
+    }
+
+    .hero-subtitle {
+      font-size: 1.05rem;
+      color: #E2E8F0;
+      max-width: 600px;
+      margin-bottom: 28px;
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.65);
+    }
+
+    .hero-cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 32px;
+    }
+
+    .hero-meta-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      padding-top: 20px;
+      border-top: 1px solid rgba(255, 255, 255, 0.16);
+      font-size: 0.86rem;
+      color: #CBD5E1;
+    }
+
+    .hero-meta-item strong {
+      color: #FFFFFF;
+      font-weight: 700;
+    }
+
+    .hero-glass-card {
+      background: rgba(15, 23, 42, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      backdrop-filter: blur(14px);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.45);
+    }
+
+    .hero-glass-card h2 {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #FFFFFF;
+      margin-bottom: 6px;
+    }
+
+    .hero-glass-card p.card-note {
+      font-size: 0.85rem;
+      color: #CBD5E1;
+      margin-bottom: 18px;
+    }
+
+    .quick-pillars {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .pillar-pill {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: var(--radius-sm);
+      padding: 12px;
+    }
+
+    .pillar-pill .num {
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--amber-gold);
+      display: block;
+    }
+
+    .pillar-pill .lbl {
+      font-size: 0.78rem;
+      color: #E2E8F0;
+    }
+
+    .cosmos-toggle-btn {
+      position: absolute;
+      top: 18px;
+      right: 24px;
+      z-index: 5;
+      background: rgba(15, 23, 42, 0.78);
+      color: #F8FAFC;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      backdrop-filter: blur(8px);
+      transition: all var(--transition);
+    }
+
+    .cosmos-toggle-btn:hover,
+    .hero-section.cosmos-interactive .cosmos-toggle-btn {
+      background: var(--emerald-main);
+      border-color: var(--mint-accent);
+      color: #FFFFFF;
+    }
+
+    /* SECTIONS */
+    section.content-section {
+      padding: 84px 0;
+    }
+
+    section.alt-bg {
+      background-color: var(--surface-light);
+    }
+
+    .section-header {
+      text-align: center;
+      max-width: 720px;
+      margin: 0 auto 48px;
+    }
+
+    .section-tag {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--emerald-main);
+      background: var(--mint-soft);
+      padding: 6px 12px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    .section-title {
+      font-size: clamp(1.75rem, 3vw, 2.4rem);
+      font-weight: 800;
+      color: var(--ink-dark);
+      letter-spacing: -0.02em;
+      margin-bottom: 12px;
+    }
+
+    .section-subtitle {
+      font-size: 1rem;
+      color: var(--ink-muted);
+    }
+
+    /* ABOUT / VISION & MISSION */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 32px;
+      align-items: start;
+    }
+
+    .about-card {
+      background: var(--surface-white);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-lg);
+      padding: 32px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .about-card p + p {
+      margin-top: 14px;
+    }
+
+    .vm-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .vm-box {
+      background: var(--surface-white);
+      border: 1px solid var(--border-soft);
+      border-left: 5px solid var(--emerald-main);
+      border-radius: var(--radius-md);
+      padding: 24px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .vm-box.mission {
+      border-left-color: var(--amber-gold);
+    }
+
+    .vm-box h3 {
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: var(--ink-dark);
+      margin-bottom: 8px;
+    }
+
+    .values-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 16px;
+      margin-top: 32px;
+    }
+
+    .value-card {
+      background: var(--surface-white);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      text-align: center;
+      box-shadow: var(--shadow-sm);
+      transition: transform var(--transition), border-color var(--transition);
+    }
+
+    .value-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--mint-accent);
+    }
+
+    .value-icon {
+      width: 42px;
+      height: 42px;
+      margin: 0 auto 12px;
+      border-radius: 12px;
+      background: var(--mint-soft);
+      color: var(--emerald-main);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 1rem;
+    }
+
+    .value-card h4 {
+      font-size: 0.98rem;
+      font-weight: 800;
+      color: var(--ink-dark);
+      margin-bottom: 6px;
+    }
+
+    .value-card p {
+      font-size: 0.84rem;
+      color: var(--ink-muted);
+    }
+
+    /* SERVICES FILTER & CARDS */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 36px;
+    }
+
+    .filter-btn {
+      padding: 10px 18px;
+      border-radius: 999px;
+      border: 1px solid var(--border-soft);
+      background: var(--surface-white);
+      color: var(--ink-body);
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all var(--transition);
+    }
+
+    .filter-btn:hover {
+      border-color: var(--emerald-main);
+      color: var(--emerald-main);
+    }
+
+    .filter-btn.active {
+      background: var(--emerald-main);
+      border-color: var(--emerald-main);
+      color: #FFFFFF;
+      box-shadow: 0 6px 16px rgba(13, 122, 99, 0.22);
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 28px;
+    }
+
+    .service-card {
+      background: var(--surface-white);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      transition: transform var(--transition), box-shadow var(--transition);
+    }
+
+    .service-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .service-card.hidden-service {
+      display: none;
+    }
+
+    .service-media {
+      position: relative;
+      height: 220px;
+      background: #E2E8F0;
+      overflow: hidden;
+    }
+
+    .service-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.4s ease;
+    }
+
+    .service-card:hover .service-media img {
+      transform: scale(1.04);
+    }
+
+    .service-badge {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      background: rgba(15, 23, 42, 0.82);
+      color: #FFFFFF;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 999px;
+      backdrop-filter: blur(6px);
+    }
+
+    .service-body {
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .service-body h3 {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--ink-dark);
+      margin-bottom: 8px;
+    }
+
+    .service-body p.desc {
+      font-size: 0.92rem;
+      color: var(--ink-muted);
+      margin-bottom: 16px;
+    }
+
+    .service-list {
+      list-style: none;
+      margin-bottom: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex: 1;
+    }
+
+    .service-list li {
+      position: relative;
+      padding-left: 22px;
+      font-size: 0.9rem;
+      color: var(--ink-body);
+    }
+
+    .service-list li::before {
+      content: "✓";
+      position: absolute;
+      left: 0;
+      top: 0;
+      color: var(--mint-accent);
+      font-weight: 800;
+    }
+
+    /* FIELD OPERATIONS GALLERY */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .gallery-card {
+      background: var(--surface-white);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      cursor: pointer;
+      transition: transform var(--transition), box-shadow var(--transition);
+    }
+
+    .gallery-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .gallery-thumb {
+      position: relative;
+      height: 220px;
+      overflow: hidden;
+      background: #E2E8F0;
+    }
+
+    .gallery-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.35s ease;
+    }
+
+    .gallery-card:hover .gallery-thumb img {
+      transform: scale(1.05);
+    }
+
+    .gallery-caption {
+      padding: 16px 18px;
+    }
+
+    .gallery-caption h4 {
+      font-size: 0.98rem;
+      font-weight: 800;
+      color: var(--ink-dark);
+      margin-bottom: 4px;
+    }
+
+    .gallery-caption p {
+      font-size: 0.84rem;
+      color: var(--ink-muted);
+    }
+
+    /* WHY CHOOSE US, CLIENTS & COMPLIANCE */
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      margin-bottom: 40px;
+    }
+
+    .why-item {
+      background: var(--surface-white);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .why-check {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: var(--mint-soft);
+      color: var(--emerald-main);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .why-item span {
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--ink-dark);
+    }
+
+    .clients-compliance-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px;
+    }
+
+    .info-panel {
+      background: var(--surface-white);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .info-panel h3 {
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: var(--ink-dark);
+      margin-bottom: 16px;
+    }
+
+    .chip-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .sector-chip {
+      background: var(--surface-light);
+      border: 1px solid var(--border-soft);
+      color: var(--ink-dark);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 600;
+    }
+
+    .compliance-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .compliance-list li {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--ink-body);
+    }
+
+    .compliance-list li::before {
+      content: "◆";
+      color: var(--amber-gold);
+      font-size: 0.85rem;
+    }
+
+    /* CONTACT & QUOTE SECTION */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 32px;
+      align-items: start;
+    }
+
+    .contact-card,
+    .quote-card {
+      background: var(--surface-white);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-lg);
+      padding: 32px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .contact-row {
+      padding: 16px 0;
+      border-bottom: 1px solid var(--border-soft);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .contact-row:last-of-type {
+      border-bottom: none;
+    }
+
+    .contact-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink-muted);
+      display: block;
+      margin-bottom: 3px;
+    }
+
+    .contact-val {
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--ink-dark);
+      word-break: break-word;
+    }
+
+    .copy-btn {
+      padding: 6px 12px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      border-radius: 8px;
+      border: 1px solid var(--border-soft);
+      background: var(--surface-light);
+      color: var(--ink-dark);
+      cursor: pointer;
+      transition: all var(--transition);
+      flex-shrink: 0;
+    }
+
+    .copy-btn:hover {
+      border-color: var(--emerald-main);
+      color: var(--emerald-main);
+      background: var(--mint-soft);
+    }
+
+    .cta-banner {
+      margin-top: 20px;
+      background: linear-gradient(135deg, var(--emerald-dark), var(--emerald-main));
+      color: #FFFFFF;
+      border-radius: var(--radius-md);
+      padding: 20px;
+    }
+
+    .cta-banner h4 {
+      font-size: 1rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .cta-banner p {
+      font-size: 0.86rem;
+      color: #E2E8F0;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .form-group.full {
+      grid-column: 1 / -1;
+    }
+
+    .form-group label {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--ink-dark);
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      padding: 11px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid #CBD5E1;
+      font-size: 0.92rem;
+      color: var(--ink-dark);
+      background: var(--surface-white);
+      transition: border-color var(--transition), box-shadow var(--transition);
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: var(--emerald-main);
+      box-shadow: 0 0 0 3px rgba(13, 122, 99, 0.14);
+    }
+
+    .form-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    .form-feedback {
+      margin-top: 14px;
+      padding: 12px 16px;
+      border-radius: var(--radius-sm);
+      font-size: 0.88rem;
+      font-weight: 600;
+      display: none;
+    }
+
+    .form-feedback.success {
+      display: block;
+      background: var(--mint-soft);
+      color: var(--emerald-dark);
+      border: 1px solid rgba(13, 122, 99, 0.25);
+    }
+
+    .form-feedback.error {
+      display: block;
+      background: #FEF2F2;
+      color: #B91C1C;
+      border: 1px solid #FECACA;
+    }
+
+    /* FOOTER */
+    .site-footer {
+      background: var(--ink-dark);
+      color: #CBD5E1;
+      padding: 48px 0 28px;
+    }
+
+    .footer-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 24px;
+      padding-bottom: 28px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .footer-brand {
+      max-width: 380px;
+    }
+
+    .footer-brand .brand-name {
+      color: #FFFFFF;
+      font-size: 1rem;
+    }
+
+    .footer-brand p {
+      font-size: 0.86rem;
+      color: #94A3B8;
+      margin-top: 10px;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      align-items: center;
+      font-size: 0.88rem;
+    }
+
+    .footer-links a:hover {
+      color: #FFFFFF;
+    }
+
+    .footer-bottom {
+      padding-top: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 0.82rem;
+      color: #94A3B8;
+    }
+
+    /* LIGHTBOX MODAL */
+    .lightbox-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 2000;
+      background: rgba(2, 6, 23, 0.88);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    .lightbox-modal.open {
+      display: flex;
+    }
+
+    .lightbox-box {
+      position: relative;
+      max-width: 880px;
+      width: 100%;
+      background: #0F172A;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      color: #FFFFFF;
+    }
+
+    .lightbox-box img {
+      width: 100%;
+      max-height: 72vh;
+      object-fit: contain;
+      background: #020617;
+    }
+
+    .lightbox-bar {
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .lightbox-close {
+      background: rgba(255, 255, 255, 0.14);
+      color: #FFFFFF;
+      border: none;
+      border-radius: 8px;
+      padding: 8px 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .lightbox-close:hover {
+      background: rgba(255, 255, 255, 0.25);
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 992px) {
+      .hero-grid,
+      .about-grid,
+      .services-grid,
+      .clients-compliance-grid,
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .values-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .gallery-grid,
+      .pillars-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .nav-links,
+      .nav-actions .btn-outline {
+        display: none;
+      }
+
+      .menu-toggle {
+        display: inline-flex;
+      }
+
+      .nav-links.mobile-open {
+        display: flex;
+        flex-direction: column;
+        position: absolute;
+        top: 76px;
+        left: 0;
+        right: 0;
+        background: #FFFFFF;
+        border-bottom: 1px solid var(--border-soft);
+        padding: 20px 24px;
+        gap: 16px;
+        box-shadow: var(--shadow-md);
+      }
+
+      .gallery-grid,
+      .pillars-grid,
+      .values-grid,
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .cosmos-toggle-btn {
+        top: 12px;
+        right: 12px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="#top" class="brand-link" aria-label="Xilauli Professional Services Home">
+        <svg width="44" height="44" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <g fill="#F59E0B">
+            <polygon points="60,10 62.2,15.2 67.8,15.6 63.5,19.3 64.9,24.8 60,21.8 55.1,24.8 56.5,19.3 52.2,15.6 57.8,15.2" />
+            <circle cx="43" cy="19" r="3.4" />
+            <circle cx="77" cy="19" r="3.4" />
+            <circle cx="30" cy="30" r="2.6" />
+            <circle cx="90" cy="30" r="2.6" />
+          </g>
+          <path d="M51 54 C35 45, 20 45, 11 50 C20 55, 34 57, 49 58 Z" fill="#16A085" />
+          <path d="M49 62 C32 58, 17 61, 8 68 C19 70, 34 68, 48 66 Z" fill="#16A085" />
+          <path d="M69 54 C85 45, 100 45, 109 50 C100 55, 86 57, 71 58 Z" fill="#16A085" />
+          <path d="M71 62 C88 58, 103 61, 112 68 C101 70, 86 68, 72 66 Z" fill="#16A085" />
+          <circle cx="60" cy="37" r="8.5" fill="#0D7A63" />
+          <path d="M68 48 C61 48, 53 53, 51 64 C49 75, 55 88, 66 96 C63 85, 61 74, 65 64 C68 57, 72 52, 76 50 C73 48, 70 48, 68 48 Z" fill="#0D7A63" />
+          <path d="M53 55 C46 50, 41 43, 39 36 C45 40, 51 45, 56 51 Z" fill="#16A085" />
+        </svg>
+        <div class="brand-text">
+          <span class="brand-name">XILAULI PROFESSIONAL</span>
+          <span class="brand-sub">SERVICES</span>
+        </div>
+      </a>
+
+      <nav aria-label="Main Navigation">
+        <ul class="nav-links" id="navLinks">
+          <li><a href="#about">About Us</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#gallery">Field Work</a></li>
+          <li><a href="#compliance">Compliance</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="#contact" class="btn btn-outline btn-sm">Get a Quote</a>
+        <button class="menu-toggle" id="menuToggle" aria-label="Toggle Menu" aria-expanded="false">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO WITH 3D PARTICLE ANIMATION -->
+  <section class="hero-section" id="top">
+    <div id="cosmos-canvas-container" aria-hidden="true"></div>
+    <div class="hero-scrim"></div>
+
+    <button type="button" class="cosmos-toggle-btn" id="cosmosToggleBtn" title="Toggle interactive 3D orbit controls">
+      ✦ Explore 3D Cosmos
+    </button>
+
+    <div class="container hero-foreground">
+      <div class="hero-grid">
+        <div>
+          <div class="hero-badge">
+            <span class="dot"></span>
+            Established 2020 · South African Private Limited Company
+          </div>
+          <h1 class="hero-title">
+            Integrated Facility &amp; <span>Supply Solutions</span> Built on Reliability
+          </h1>
+          <p class="hero-subtitle">
+            Xilauli Professional Services (Pty) Ltd delivers tailored landscaping, industrial and office cleaning,
+            alien invasive plant removal, and general supply of goods for public and private sector clients.
+          </p>
+          <div class="hero-cta-row">
+            <a href="#services" class="btn btn-primary">Explore Our Services</a>
+            <a href="#contact" class="btn btn-secondary">Request Quotation</a>
+          </div>
+          <div class="hero-meta-strip">
+            <div class="hero-meta-item"><strong>Head Office:</strong> Mohlakeng, Gauteng</div>
+            <div class="hero-meta-item"><strong>Status:</strong> B-BBEE Compliant</div>
+            <div class="hero-meta-item"><strong>Focus:</strong> Quality &amp; Sustainability</div>
+          </div>
+        </div>
+
+        <aside class="hero-glass-card" aria-label="Company Snapshot">
+          <h2>Xilauli Professional Services (Pty) Ltd</h2>
+          <p class="card-note">
+            One-stop operational partner supporting clean, organized, and sustainable environments since 2020.
+          </p>
+          <div class="quick-pillars">
+            <div class="pillar-pill">
+              <span class="num">2020</span>
+              <span class="lbl">Established Expertise</span>
+            </div>
+            <div class="pillar-pill">
+              <span class="num">4 Core</span>
+              <span class="lbl">Service Divisions</span>
+            </div>
+            <div class="pillar-pill">
+              <span class="num">B-BBEE</span>
+              <span class="lbl">Compliant Supplier</span>
+            </div>
+            <div class="pillar-pill">
+              <span class="num">On-Time</span>
+              <span class="lbl">Reliable Delivery</span>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT, VISION, MISSION & CORE VALUES -->
+  <section class="content-section alt-bg" id="about">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">About Us</span>
+        <h2 class="section-title">Multi-Disciplinary Excellence Since 2020</h2>
+        <p class="section-subtitle">
+          A proudly South African private company delivering dependable operational services and quality supplies.
+        </p>
+      </div>
+
+      <div class="about-grid">
+        <div class="about-card">
+          <p>
+            Founded in 2020, <strong>Xilauli Professional Services (Pty) Ltd</strong> is a proudly South African,
+            multi-service company offering high-quality solutions across landscaping, industrial cleaning, stationery
+            supply, office cleaning products, alien invasive plant removal, and general supply of goods.
+          </p>
+          <p>
+            With a focus on <strong>excellence, efficiency, and environmental responsibility</strong>, we have grown into a
+            trusted partner for public and private sector clients. Our goal is simple: to deliver tailored services and
+            reliable supplies that support clean, organized, and functional environments.
+          </p>
+        </div>
+
+        <div class="vm-stack">
+          <div class="vm-box">
+            <h3>Our Vision</h3>
+            <p>
+              To be a nationally recognized leader in integrated facility services and supply chain solutions,
+              delivering reliable and sustainable value to our clients.
+            </p>
+          </div>
+          <div class="vm-box mission">
+            <h3>Our Mission</h3>
+            <p>
+              To provide a one-stop solution for businesses and institutions by delivering outstanding services and
+              quality products—on time, every time.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="values-grid" aria-label="Core Values">
+        <div class="value-card">
+          <div class="value-icon">01</div>
+          <h4>Professionalism</h4>
+          <p>We operate with integrity and responsibility.</p>
+        </div>
+        <div class="value-card">
+          <div class="value-icon">02</div>
+          <h4>Reliability</h4>
+          <p>You can depend on our people, products, and services.</p>
+        </div>
+        <div class="value-card">
+          <div class="value-icon">03</div>
+          <h4>Sustainability</h4>
+          <p>We promote eco-conscious practices in all areas.</p>
+        </div>
+        <div class="value-card">
+          <div class="value-icon">04</div>
+          <h4>Client-Centered</h4>
+          <p>Your satisfaction is our success.</p>
+        </div>
+        <div class="value-card">
+          <div class="value-icon">05</div>
+          <h4>Innovation</h4>
+          <p>We adapt and improve continuously to meet changing needs.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section class="content-section" id="services">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Our Services</span>
+        <h2 class="section-title">Comprehensive Facility &amp; Supply Solutions</h2>
+        <p class="section-subtitle">
+          Filter by category below or request a tailored service contract or supply quotation.
+        </p>
+      </div>
+
+      <div class="filter-bar" role="tablist" aria-label="Filter Services">
+        <button class="filter-btn active" data-filter="all">All Services</button>
+        <button class="filter-btn" data-filter="landscaping">Landscaping</button>
+        <button class="filter-btn" data-filter="cleaning">Industrial &amp; Office Cleaning</button>
+        <button class="filter-btn" data-filter="supplies">General Supply</button>
+        <button class="filter-btn" data-filter="invasive">Alien Invasive Plants</button>
+      </div>
+
+      <div class="services-grid">
+        <!-- 1. Landscaping -->
+        <article class="service-card" data-category="landscaping">
+          <div class="service-media">
+            <img
+              src="https://images.unsplash.com/photo-1558904541-efa843a96f01?auto=format&fit=crop&w=900&q=80"
+              alt="Maintained landscaped garden and green lawn"
+              onerror="this.src='240414.jpg'"
+            />
+            <span class="service-badge">Division 01 · Landscaping</span>
+          </div>
+          <div class="service-body">
+            <h3>1. Landscaping Services</h3>
+            <p class="desc">
+              We design and maintain outdoor spaces that are aesthetically pleasing and environmentally friendly.
+            </p>
+            <ul class="service-list">
+              <li>Landscape design &amp; implementation</li>
+              <li>Garden &amp; lawn maintenance</li>
+              <li>Tree trimming and removal</li>
+              <li>Irrigation system installation</li>
+              <li>Hardscaping (paving, edging, decorative features)</li>
+            </ul>
+            <button type="button" class="btn btn-outline btn-sm select-service-btn" data-service="Landscaping Services">
+              Request Landscaping Quote →
+            </button>
+          </div>
+        </article>
+
+        <!-- 2. Industrial & Office Cleaning -->
+        <article class="service-card" data-category="cleaning">
+          <div class="service-media">
+            <img
+              src="https://images.unsplash.com/photo-1581578731548-c64695cc6952?auto=format&fit=crop&w=900&q=80"
+              alt="Commercial and industrial cleaning operations"
+              onerror="this.src='240416.jpg'"
+            />
+            <span class="service-badge">Division 02 · Hygiene &amp; Facilities</span>
+          </div>
+          <div class="service-body">
+            <h3>2. Industrial &amp; Office Cleaning Services</h3>
+            <p class="desc">
+              We clean and maintain hygienic workspaces and industrial facilities.
+            </p>
+            <ul class="service-list">
+              <li>Factory &amp; warehouse deep cleaning</li>
+              <li>Office space cleaning &amp; sanitizing</li>
+              <li>High-pressure cleaning</li>
+              <li>Equipment degreasing</li>
+              <li>Post-construction cleanup</li>
+            </ul>
+            <button type="button" class="btn btn-outline btn-sm select-service-btn" data-service="Industrial & Office Cleaning Services">
+              Request Cleaning Quote →
+            </button>
+          </div>
+        </article>
+
+        <!-- 3. General Supply of Goods -->
+        <article class="service-card" data-category="supplies">
+          <div class="service-media">
+            <img
+              src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=900&q=80"
+              alt="Packaged supplies and logistics distribution"
+              onerror="this.src='240415.jpg'"
+            />
+            <span class="service-badge">Division 03 · Procurement &amp; Supply</span>
+          </div>
+          <div class="service-body">
+            <h3>3. General Supply of Goods</h3>
+            <p class="desc">
+              Xilauli is also a reliable supplier for institutions, offices, and commercial sites:
+            </p>
+            <ul class="service-list">
+              <li>Bulk office stationery</li>
+              <li>Office cleaning products (detergents, sanitizers, PPE, etc.)</li>
+              <li>General office consumables</li>
+              <li>Packaging and distribution logistics</li>
+            </ul>
+            <button type="button" class="btn btn-outline btn-sm select-service-btn" data-service="General Supply of Goods">
+              Request Supply Quote →
+            </button>
+          </div>
+        </article>
+
+        <!-- 4. Alien Invasive Plants Removal -->
+        <article class="service-card" data-category="invasive">
+          <div class="service-media">
+            <img
+              src="240414.jpg"
+              alt="Xilauli field crew conducting alien invasive plant removal and clearing"
+            />
+            <span class="service-badge">Division 04 · Environmental Health</span>
+          </div>
+          <div class="service-body">
+            <h3>4. Alien Invasive Plants Removal</h3>
+            <p class="desc">
+              In support of local environmental health, we assist clients in:
+            </p>
+            <ul class="service-list">
+              <li>Identifying and removing alien invasive species</li>
+              <li>Restoring native plant environments</li>
+              <li>Clearing and maintaining protected areas</li>
+            </ul>
+            <button type="button" class="btn btn-outline btn-sm select-service-btn" data-service="Alien Invasive Plants Removal">
+              Request Clearing Quote →
+            </button>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- FIELD OPERATIONS GALLERY -->
+  <section class="content-section alt-bg" id="gallery">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">On-Site Operations</span>
+        <h2 class="section-title">Field Clearing &amp; Land Restoration</h2>
+        <p class="section-subtitle">
+          Click any on-site photograph to view full size.
+        </p>
+      </div>
+
+      <div class="gallery-grid">
+        <div
+          class="gallery-card"
+          data-full="240414.jpg"
+          data-title="Alien Invasive Vegetation Clearing"
+          data-desc="Field team wearing safety PPE clearing invasive trees and brush on site."
+        >
+          <div class="gallery-thumb">
+            <img src="240414.jpg" alt="Team clearing invasive vegetation and trees in the field" />
+          </div>
+          <div class="gallery-caption">
+            <h4>Active Vegetation Clearing</h4>
+            <p>Safe, structured removal of invasive brush and felled timber along open land.</p>
+          </div>
+        </div>
+
+        <div
+          class="gallery-card"
+          data-full="240416.jpg"
+          data-title="Cleared Corridor & Stump Management"
+          data-desc="Cleared corridor showing treated stumps and open access along the roadway."
+        >
+          <div class="gallery-thumb">
+            <img src="240416.jpg" alt="Cleared corridor with treated tree stumps beside a rural road" />
+          </div>
+          <div class="gallery-caption">
+            <h4>Cleared Corridor &amp; Stumps</h4>
+            <p>Organized clearing along roadside corridors to restore land usability and visibility.</p>
+          </div>
+        </div>
+
+        <div
+          class="gallery-card"
+          data-full="240415.jpg"
+          data-title="Site Restoration & Ground Recovery"
+          data-desc="Post-clearing ground view showing reclaimed open terrain and native grass recovery."
+        >
+          <div class="gallery-thumb">
+            <img src="240415.jpg" alt="Reclaimed open ground and natural grass along cleared terrain" />
+          </div>
+          <div class="gallery-caption">
+            <h4>Site Recovery &amp; Open Ground</h4>
+            <p>Supporting native grass regrowth and long-term environmental maintenance.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY CHOOSE US, CLIENTS & COMPLIANCE -->
+  <section class="content-section" id="compliance">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Why Xilauli</span>
+        <h2 class="section-title">Trusted Partner for Public &amp; Private Sectors</h2>
+        <p class="section-subtitle">
+          Built on compliance, safety standards, flexible contracts, and responsive service delivery.
+        </p>
+      </div>
+
+      <div class="pillars-grid">
+        <div class="why-item">
+          <div class="why-check">✓</div>
+          <span>Established expertise since 2020</span>
+        </div>
+        <div class="why-item">
+          <div class="why-check">✓</div>
+          <span>One-stop shop for services and supplies</span>
+        </div>
+        <div class="why-item">
+          <div class="why-check">✓</div>
+          <span>Competitive pricing with quality assurance</span>
+        </div>
+        <div class="why-item">
+          <div class="why-check">✓</div>
+          <span>Compliance with health, safety, and environmental standards</span>
+        </div>
+        <div class="why-item">
+          <div class="why-check">✓</div>
+          <span>Skilled, trained, and friendly workforce</span>
+        </div>
+        <div class="why-item">
+          <div class="why-check">✓</div>
+          <span>Customizable service contracts and product supply agreements</span>
+        </div>
+      </div>
+
+      <div class="clients-compliance-grid">
+        <div class="info-panel">
+          <h3>Our Clients Include</h3>
+          <div class="chip-wrap">
+            <span class="sector-chip">Government departments</span>
+            <span class="sector-chip">Private businesses and corporations</span>
+            <span class="sector-chip">Schools and educational institutions</span>
+            <span class="sector-chip">Industrial sites and warehouses</span>
+            <span class="sector-chip">Landscaping &amp; environmental restoration projects</span>
+            <span class="sector-chip">NGOs and municipalities</span>
+          </div>
+        </div>
+
+        <div class="info-panel">
+          <h3>Certifications &amp; Compliance</h3>
+          <ul class="compliance-list">
+            <li>B-BBEE Compliant</li>
+            <li>Health &amp; Safety Trained Staff</li>
+            <li>Environmental Responsibility Policy in Place</li>
+            <li>Registered with Relevant Local Authorities</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT & QUOTATION FORM -->
+  <section class="content-section alt-bg" id="contact">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Let's Work Together</span>
+        <h2 class="section-title">Request a Quote or Get in Touch</h2>
+        <p class="section-subtitle">
+          Whether you need professional landscaping, reliable cleaning solutions, or efficient supply services,
+          Xilauli Professional Services is ready to deliver.
+        </p>
+      </div>
+
+      <div class="contact-grid">
+        <div class="contact-card">
+          <h3>Head Office &amp; Direct Contact</h3>
+
+          <div class="contact-row">
+            <div>
+              <span class="contact-label">Head Office</span>
+              <span class="contact-val" id="valAddress">4364 Rangaka Street Mohlakeng, Gauteng</span>
+            </div>
+            <button type="button" class="copy-btn" data-copy-target="valAddress">Copy</button>
+          </div>
+
+          <div class="contact-row">
+            <div>
+              <span class="contact-label">Phone</span>
+              <a href="tel:0789126386" class="contact-val" id="valPhone">0789126386</a>
+            </div>
+            <button type="button" class="copy-btn" data-copy-target="valPhone">Copy</button>
+          </div>
+
+          <div class="contact-row">
+            <div>
+              <span class="contact-label">Email</span>
+              <a href="mailto:fs.thwala01@gmail.com" class="contact-val" id="valEmail">fs.thwala01@gmail.com</a>
+            </div>
+            <button type="button" class="copy-btn" data-copy-target="valEmail">Copy</button>
+          </div>
+
+          <div class="cta-banner">
+            <h4>Clean, Green &amp; Well-Equipped Spaces</h4>
+            <p>
+              Let us help keep your facilities, grounds, and supply operations running smoothly with customizable
+              service contracts and supply agreements.
+            </p>
+          </div>
+        </div>
+
+        <div class="quote-card">
+          <h3>Service &amp; Supply Inquiry</h3>
+          <form id="quoteForm" novalidate>
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="fullName">Full Name / Contact Person *</label>
+                <input type="text" id="fullName" name="fullName" placeholder="e.g. Thabo Mokoena" required />
+              </div>
+
+              <div class="form-group">
+                <label for="organization">Organization / Department</label>
+                <input type="text" id="organization" name="organization" placeholder="Company, School, or Municipality" />
+              </div>
+
+              <div class="form-group">
+                <label for="phoneInput">Phone Number *</label>
+                <input type="tel" id="phoneInput" name="phoneInput" placeholder="078 000 0000" required />
+              </div>
+
+              <div class="form-group">
+                <label for="emailInput">Email Address *</label>
+                <input type="email" id="emailInput" name="emailInput" placeholder="name@example.com" required />
+              </div>
+
+              <div class="form-group full">
+                <label for="serviceSelect">Service or Supply Category *</label>
+                <select id="serviceSelect" name="serviceSelect">
+                  <option value="Landscaping Services">Landscaping Services</option>
+                  <option value="Industrial & Office Cleaning Services">Industrial &amp; Office Cleaning Services</option>
+                  <option value="General Supply of Goods">General Supply of Goods</option>
+                  <option value="Alien Invasive Plants Removal">Alien Invasive Plants Removal</option>
+                  <option value="Multi-Service Contract / Tender Inquiry">Multi-Service Contract / Tender Inquiry</option>
+                </select>
+              </div>
+
+              <div class="form-group full">
+                <label for="messageInput">Project Details / Required Items *</label>
+                <textarea
+                  id="messageInput"
+                  name="messageInput"
+                  rows="4"
+                  placeholder="Share your site location, quantities, or service schedule..."
+                  required
+                ></textarea>
+              </div>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary">Send via Email</button>
+              <button type="button" class="btn btn-outline" id="sendWhatsappBtn">Send via WhatsApp</button>
+            </div>
+
+            <div class="form-feedback" id="formFeedback" role="status" aria-live="polite"></div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <div class="brand-name">XILAULI PROFESSIONAL SERVICES (PTY) LTD</div>
+          <p>
+            Established 2020 · Integrated facility services, landscaping, cleaning, alien invasive plant removal,
+            and general supply of goods.
+          </p>
+        </div>
+
+        <div class="footer-links">
+          <a href="#about">About Us</a>
+          <a href="#services">Services</a>
+          <a href="#gallery">Field Work</a>
+          <a href="#compliance">Compliance</a>
+          <a href="mailto:fs.thwala01@gmail.com">fs.thwala01@gmail.com</a>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© <span id="yearSpan">2026</span> Xilauli Professional Services (Pty) Ltd. All rights reserved.</span>
+        <span>4364 Rangaka Street Mohlakeng, Gauteng · Tel: 0789126386</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- LIGHTBOX MODAL -->
+  <div class="lightbox-modal" id="lightboxModal" role="dialog" aria-modal="true" aria-labelledby="lightboxTitle">
+    <div class="lightbox-box">
+      <img id="lightboxImg" src="" alt="" />
+      <div class="lightbox-bar">
+        <div>
+          <h4 id="lightboxTitle" style="font-size:1rem;font-weight:700;"></h4>
+          <p id="lightboxDesc" style="font-size:0.84rem;color:#CBD5E1;"></p>
+        </div>
+        <button type="button" class="lightbox-close" id="lightboxClose">Close ✕</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- UI & INTERACTIVITY SCRIPT -->
+  <script>
+    document.getElementById('yearSpan').textContent = new Date().getFullYear();
+
+    // Mobile nav toggle
+    const menuToggle = document.getElementById('menuToggle');
+    const navLinks = document.getElementById('navLinks');
+    menuToggle.addEventListener('click', () => {
+      const isOpen = navLinks.classList.toggle('mobile-open');
+      menuToggle.setAttribute('aria-expanded', String(isOpen));
+    });
+    navLinks.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        navLinks.classList.remove('mobile-open');
+        menuToggle.setAttribute('aria-expanded', 'false');
+      });
+    });
+
+    // Service filter
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const serviceCards = document.querySelectorAll('.service-card');
+    filterButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterButtons.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const filter = btn.dataset.filter;
+        serviceCards.forEach(card => {
+          const match = filter === 'all' || card.dataset.category === filter;
+          card.classList.toggle('hidden-service', !match);
+        });
+      });
+    });
+
+    // Select service -> jump to form
+    const serviceSelect = document.getElementById('serviceSelect');
+    document.querySelectorAll('.select-service-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        serviceSelect.value = btn.dataset.service;
+        document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
+        document.getElementById('fullName').focus();
+      });
+    });
+
+    // Copy contact details
+    document.querySelectorAll('.copy-btn').forEach(btn => {
+      btn.addEventListener('click', async () => {
+        const targetEl = document.getElementById(btn.dataset.copyTarget);
+        if (!targetEl) return;
+        const text = targetEl.textContent.trim();
+        try {
+          await navigator.clipboard.writeText(text);
+          const prev = btn.textContent;
+          btn.textContent = 'Copied!';
+          setTimeout(() => { btn.textContent = prev; }, 1600);
+        } catch {
+          btn.textContent = text;
+        }
+      });
+    });
+
+    // Lightbox gallery
+    const lightboxModal = document.getElementById('lightboxModal');
+    const lightboxImg = document.getElementById('lightboxImg');
+    const lightboxTitle = document.getElementById('lightboxTitle');
+    const lightboxDesc = document.getElementById('lightboxDesc');
+    const lightboxClose = document.getElementById('lightboxClose');
+
+    document.querySelectorAll('.gallery-card').forEach(card => {
+      card.addEventListener('click', () => {
+        lightboxImg.src = card.dataset.full;
+        lightboxImg.alt = card.dataset.title;
+        lightboxTitle.textContent = card.dataset.title;
+        lightboxDesc.textContent = card.dataset.desc;
+        lightboxModal.classList.add('open');
+      });
+    });
+
+    function closeLightbox() {
+      lightboxModal.classList.remove('open');
+      lightboxImg.src = '';
+    }
+
+    lightboxClose.addEventListener('click', closeLightbox);
+    lightboxModal.addEventListener('click', (e) => {
+      if (e.target === lightboxModal) closeLightbox();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && lightboxModal.classList.contains('open')) closeLightbox();
+    });
+
+    // Quote form validation + Email & WhatsApp dispatch
+    const quoteForm = document.getElementById('quoteForm');
+    const formFeedback = document.getElementById('formFeedback');
+    const whatsappBtn = document.getElementById('sendWhatsappBtn');
+
+    function collectFormData() {
+      return {
+        name: document.getElementById('fullName').value.trim(),
+        org: document.getElementById('organization').value.trim(),
+        phone: document.getElementById('phoneInput').value.trim(),
+        email: document.getElementById('emailInput').value.trim(),
+        service: serviceSelect.value,
+        message: document.getElementById('messageInput').value.trim()
+      };
+    }
+
+    function showFeedback(type, msg) {
+      formFeedback.className = `form-feedback ${type}`;
+      formFeedback.textContent = msg;
+    }
+
+    function validateInquiry(data) {
+      if (!data.name) return 'Please enter your full name.';
+      if (!data.phone) return 'Please enter a contact phone number.';
+      if (!data.email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email)) {
+        return 'Please enter a valid email address.';
+      }
+      if (!data.message) return 'Please provide brief details about your service or supply request.';
+      return '';
+    }
+
+    function formatInquiryBody(data) {
+      return [
+        'Hello Xilauli Professional Services (Pty) Ltd,',
+        '',
+        'I would like to request a quotation / inquiry with the following details:',
+        `• Name: ${data.name}`,
+        `• Organization: ${data.org || 'N/A'}`,
+        `• Phone: ${data.phone}`,
+        `• Email: ${data.email}`,
+        `• Category: ${data.service}`,
+        '',
+        'Details:',
+        data.message
+      ].join('\n');
+    }
+
+    quoteForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const data = collectFormData();
+      const error = validateInquiry(data);
+      if (error) {
+        showFeedback('error', error);
+        return;
+      }
+      const subject = encodeURIComponent(`Quotation Request: ${data.service} — ${data.name}`);
+      const body = encodeURIComponent(formatInquiryBody(data));
+      window.location.href = `mailto:fs.thwala01@gmail.com?subject=${subject}&body=${body}`;
+      showFeedback('success', 'Your email client has been prepared with your inquiry details for fs.thwala01@gmail.com.');
+    });
+
+    whatsappBtn.addEventListener('click', () => {
+      const data = collectFormData();
+      const error = validateInquiry(data);
+      if (error) {
+        showFeedback('error', error);
+        return;
+      }
+      const text = encodeURIComponent(formatInquiryBody(data));
+      window.open(`https://wa.me/27789126386?text=${text}`, '_blank', 'noopener,noreferrer');
+      showFeedback('success', 'WhatsApp chat opened with your formatted quotation message for 0789126386.');
+    });
+  </script>
+
+  <!-- THREE.JS 3D PARTICLE HERO ANIMATION -->
+  <script type="module">
+    import * as THREE from 'three';
+    import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+    import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+    import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+    import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+    import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
+    import { AfterimagePass } from 'three/addons/postprocessing/AfterimagePass.js';
+    import { FilmPass } from 'three/addons/postprocessing/FilmPass.js';
+    import { GPUComputationRenderer } from 'three/addons/misc/GPUComputationRenderer.js';
+
+    const container = document.getElementById('cosmos-canvas-container');
+    const heroSection = document.getElementById('top');
+    const toggleBtn = document.getElementById('cosmosToggleBtn');
+
+    let interactiveCosmos = false;
+    toggleBtn.addEventListener('click', () => {
+      interactiveCosmos = !interactiveCosmos;
+      heroSection.classList.toggle('cosmos-interactive', interactiveCosmos);
+      toggleBtn.textContent = interactiveCosmos ? '✕ Exit 3D Orbit' : '✦ Explore 3D Cosmos';
+    });
+
+    const COUNT = 20000;
+    const SPEED_MULT = 1;
+    const AUTO_SPIN = true;
+    const STIFFNESS = 2;
+    const DAMPING = 0.08;
+    const NOISE_STRENGTH = 0;
+
+    function getSize() {
+      return {
+        w: Math.max(1, container.clientWidth || window.innerWidth),
+        h: Math.max(1, container.clientHeight || 620)
+      };
+    }
+
+    const { w: initW, h: initH } = getSize();
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(60, initW / initH, 0.1, 2000);
+    camera.position.set(0, 0, 100);
+
+    const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
+    renderer.setSize(initW, initH);
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    container.appendChild(renderer.domElement);
+
+    const controls = new OrbitControls(camera, renderer.domElement);
+    controls.enableDamping = true;
+    controls.enableZoom = false;
+    controls.autoRotate = AUTO_SPIN;
+    controls.autoRotateSpeed = 2.0;
+
+    const composer = new EffectComposer(renderer);
+    composer.addPass(new RenderPass(scene, camera));
+
+    const bloomPass = new UnrealBloomPass(new THREE.Vector2(initW, initH), 0.75, 0.3, 0.32);
+    composer.addPass(bloomPass);
+
+    const afterimagePass = new AfterimagePass(0.12);
+    composer.addPass(afterimagePass);
+
+    const filmPass = new FilmPass(0.025, false);
+    composer.addPass(filmPass);
+
+    const BgCompositeShader = {
+      uniforms: {
+        tDiffuse: { value: null },
+        bgColor: { value: new THREE.Color('#010106') }
+      },
+      vertexShader: `
+        varying vec2 vUv;
+        void main() {
+          vUv = uv;
+          gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+        }
+      `,
+      fragmentShader: `
+        uniform sampler2D tDiffuse;
+        uniform vec3 bgColor;
+        varying vec2 vUv;
+        void main() {
+          vec4 texel = texture2D(tDiffuse, vUv);
+          float alpha = clamp(max(texel.r, max(texel.g, texel.b)), 0.0, 1.0);
+          gl_FragColor = vec4(texel.rgb + bgColor * (1.0 - alpha), 1.0);
+        }
+      `
+    };
+    const bgCompositePass = new ShaderPass(BgCompositeShader);
+    composer.addPass(bgCompositePass);
+
+    const CustomVignetteShader = {
+      uniforms: {
+        tDiffuse: { value: null },
+        offset: { value: 1.0 },
+        darkness: { value: 0.75 },
+        color: { value: new THREE.Color('#010106') }
+      },
+      vertexShader: `
+        varying vec2 vUv;
+        void main() {
+          vUv = uv;
+          gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+        }
+      `,
+      fragmentShader: `
+        uniform float offset;
+        uniform float darkness;
+        uniform vec3 color;
+        uniform sampler2D tDiffuse;
+        varying vec2 vUv;
+        void main() {
+          vec4 texel = texture2D(tDiffuse, vUv);
+          vec2 uv = (vUv - vec2(0.5)) * vec2(offset);
+          float mixFactor = clamp(dot(uv, uv) * darkness, 0.0, 1.0);
+          gl_FragColor = vec4(mix(texel.rgb, color, mixFactor), texel.a);
+        }
+      `
+    };
+    const vignettePass = new ShaderPass(CustomVignetteShader);
+    composer.addPass(vignettePass);
+
+    const ColorGradeCompositeShader = {
+      uniforms: {
+        tDiffuse: { value: null },
+        bgColor: { value: new THREE.Color('#010106') },
+        uContrast: { value: 1.2 },
+        uSaturation: { value: 1.12 },
+        uToneMap: { value: 1 }
+      },
+      vertexShader: `
+        varying vec2 vUv;
+        void main() {
+          vUv = uv;
+          gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+        }
+      `,
+      fragmentShader: `
+        uniform sampler2D tDiffuse;
+        uniform vec3 bgColor;
+        uniform float uContrast;
+        uniform float uSaturation;
+        uniform int uToneMap;
+        varying vec2 vUv;
+
+        vec3 acesToneMap(vec3 x) {
+          return clamp((x * (2.51 * x + 0.03)) / (x * (2.43 * x + 0.59) + 0.14), 0.0, 1.0);
+        }
+
+        void main() {
+          vec4 texel = texture2D(tDiffuse, vUv);
+          float bgAlpha = clamp(max(texel.r, max(texel.g, texel.b)), 0.0, 1.0);
+          vec3 col = texel.rgb + bgColor * (1.0 - bgAlpha);
+          if (uToneMap == 1) col = acesToneMap(col);
+          col = (col - 0.5) * uContrast + 0.5;
+          float lum = dot(col, vec3(0.2126, 0.7152, 0.0722));
+          col = mix(vec3(lum), col, uSaturation);
+          gl_FragColor = vec4(clamp(col, 0.0, 1.0), 1.0);
+        }
+      `
+    };
+    const cgPass = new ShaderPass(ColorGradeCompositeShader);
+    composer.addPass(cgPass);
+    composer.passes[composer.passes.length - 1].renderToScreen = true;
+
+    const dummy = new THREE.Object3D();
+    const color = new THREE.Color();
+    const target = new THREE.Vector3();
+
+    const geometry = new THREE.TetrahedronGeometry(0.25);
+    const W = Math.ceil(Math.sqrt(COUNT));
+    const H = W;
+    const references = new Float32Array(COUNT * 2);
+    for (let i = 0; i < COUNT; i++) {
+      references[i * 2] = ((i % W) + 0.5) / W;
+      references[i * 2 + 1] = (Math.floor(i / W) + 0.5) / H;
+    }
+    geometry.setAttribute('reference', new THREE.InstancedBufferAttribute(references, 2));
+
+    const scales = new Float32Array(COUNT).fill(1.0);
+    const opacities = new Float32Array(COUNT).fill(1.0);
+    geometry.setAttribute('instanceScale', new THREE.InstancedBufferAttribute(scales, 1));
+    geometry.setAttribute('instanceOpacity', new THREE.InstancedBufferAttribute(opacities, 1));
+
+    const material = new THREE.MeshBasicMaterial({ color: 0xffffff });
+    material.onBeforeCompile = (shader) => {
+      shader.uniforms.texturePosition = { value: null };
+      shader.uniforms.gpgpuEnabled = { value: 1.0 };
+      material.userData.shader = shader;
+
+      shader.vertexShader = `
+        attribute vec2 reference;
+        attribute float instanceScale;
+        attribute float instanceOpacity;
+        varying float vInstanceOpacity;
+        uniform sampler2D texturePosition;
+        uniform float gpgpuEnabled;
+      ` + shader.vertexShader;
+
+      shader.vertexShader = shader.vertexShader.replace(
+        '#include <project_vertex>',
+        `
+        vec4 mvPosition = vec4(transformed, 1.0);
+        #ifdef USE_BATCHING
+          mvPosition = batchingMatrix * mvPosition;
+        #endif
+        #ifdef USE_INSTANCING
+          mvPosition.xyz *= instanceScale;
+          vInstanceOpacity = instanceOpacity;
+          mat4 m = instanceMatrix;
+          if (gpgpuEnabled > 0.5) {
+            m[3] = vec4(0.0, 0.0, 0.0, 1.0);
+          }
+          mvPosition = m * mvPosition;
+          if (gpgpuEnabled > 0.5) {
+            mvPosition.xyz += texture2D(texturePosition, reference).xyz;
+          } else {
+            mvPosition.xyz += vec3(instanceMatrix[3][0], instanceMatrix[3][1], instanceMatrix[3][2]);
+          }
+        #endif
+        mvPosition = modelViewMatrix * mvPosition;
+        gl_Position = projectionMatrix * mvPosition;
+        `
+      );
+
+      shader.fragmentShader = `
+        varying float vInstanceOpacity;
+      ` + shader.fragmentShader;
+
+      shader.fragmentShader = shader.fragmentShader.replace(
+        '#include <color_fragment>',
+        `
+        #include <color_fragment>
+        diffuseColor.a *= vInstanceOpacity;
+        `
+      );
+    };
+    material.needsUpdate = true;
+
+    const instancedMesh = new THREE.InstancedMesh(geometry, material, COUNT);
+    instancedMesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
+    scene.add(instancedMesh);
+
+    const positions = [];
+    const targets = [];
+    for (let i = 0; i < COUNT; i++) {
+      const p = new THREE.Vector3(
+        (Math.random() - 0.5) * 100,
+        (Math.random() - 0.5) * 100,
+        (Math.random() - 0.5) * 100
+      );
+      positions.push(p.clone());
+      targets.push(p.clone());
+      instancedMesh.setColorAt(i, color.setHex(0x00ff88));
+    }
+
+    const gpuCompute = new GPUComputationRenderer(W, H, renderer);
+    const dtPosition = gpuCompute.createTexture();
+    const dtVelocity = gpuCompute.createTexture();
+    const posArray = dtPosition.image.data;
+    const velArray = dtVelocity.image.data;
+
+    for (let i = 0; i < W * H; i++) {
+      const idx = i * 4;
+      posArray[idx] = (Math.random() - 0.5) * 100;
+      posArray[idx + 1] = (Math.random() - 0.5) * 100;
+      posArray[idx + 2] = (Math.random() - 0.5) * 100;
+      posArray[idx + 3] = 1.0;
+
+      velArray[idx] = 0.0;
+      velArray[idx + 1] = 0.0;
+      velArray[idx + 2] = 0.0;
+      velArray[idx + 3] = 0.0;
+    }
+
+    const targetTex = new THREE.DataTexture(new Float32Array(W * H * 4), W, H, THREE.RGBAFormat, THREE.FloatType);
+
+    function updateGPGPUTargets() {
+      const data = targetTex.image.data;
+      for (let i = 0; i < W * H; i++) {
+        const idx = i * 4;
+        if (i < COUNT && i < targets.length) {
+          const p = targets[i];
+          data[idx] = p.x;
+          data[idx + 1] = p.y;
+          data[idx + 2] = p.z;
+        } else {
+          data[idx] = 999999.0;
+          data[idx + 1] = 999999.0;
+          data[idx + 2] = 999999.0;
+        }
+        data[idx + 3] = 1.0;
+      }
+      targetTex.needsUpdate = true;
+    }
+
+    const posShader = `
+      void main() {
+        vec2 uv = gl_FragCoord.xy / resolution.xy;
+        vec3 pos = texture2D(texturePosition, uv).xyz;
+        vec3 vel = texture2D(textureVelocity, uv).xyz;
+        pos += vel * 0.016;
+        gl_FragColor = vec4(pos, 1.0);
+      }
+    `;
+
+    const velShader = `
+      uniform float uTime;
+      uniform float uDeltaTime;
+      uniform float uStiffness;
+      uniform float uDamping;
+      uniform sampler2D textureTarget;
+
+      void main() {
+        vec2 uv = gl_FragCoord.xy / resolution.xy;
+        vec3 pos = texture2D(texturePosition, uv).xyz;
+        vec3 vel = texture2D(textureVelocity, uv).xyz;
+        vec3 target = texture2D(textureTarget, uv).xyz;
+
+        vec3 desiredVel = (target - pos) * 25.0;
+        vec3 force = (desiredVel - vel) * (10.0 + uStiffness * 10.0);
+
+        vel += force * uDeltaTime;
+        vel *= (1.0 - uDamping);
+        if (length(vel) > 800.0) {
+          vel = normalize(vel) * 800.0;
+        }
+        gl_FragColor = vec4(vel, 1.0);
+      }
+    `;
+
+    const positionVariable = gpuCompute.addVariable('texturePosition', posShader, dtPosition);
+    const velocityVariable = gpuCompute.addVariable('textureVelocity', velShader, dtVelocity);
+    gpuCompute.setVariableDependencies(positionVariable, [positionVariable, velocityVariable]);
+    gpuCompute.setVariableDependencies(velocityVariable, [positionVariable, velocityVariable]);
+
+    const velocityUniforms = velocityVariable.material.uniforms;
+    velocityUniforms.uTime = { value: 0.0 };
+    velocityUniforms.uDeltaTime = { value: 0.016 };
+    velocityUniforms.uStiffness = { value: STIFFNESS };
+    velocityUniforms.uDamping = { value: DAMPING };
+    velocityUniforms.textureTarget = { value: targetTex };
+
+    const gpuError = gpuCompute.init();
+    const PARAMS = { loop: 14, spin: 1, size: 32, ring: 2.3, tilt: 0.48, blast: 125, chaos: 1, brightness: 1 };
+    const clock = new THREE.Clock();
+
+    function animate() {
+      requestAnimationFrame(animate);
+      const delta = Math.min(clock.getDelta(), 0.05);
+      const time = clock.getElapsedTime() * SPEED_MULT;
+
+      controls.update();
+
+      const loopDuration = PARAMS.loop;
+      const spinSpeed = PARAMS.spin;
+      const planetSize = PARAMS.size;
+      const ringWidth = PARAMS.ring;
+      const ringTilt = PARAMS.tilt;
+      const blastRadius = PARAMS.blast;
+      const turbulence = PARAMS.chaos;
+      const brightness = PARAMS.brightness;
+
+      const PI = Math.PI;
+      const TAU = PI * 2;
+      const smooth = (v) => {
+        const x = Math.max(0, Math.min(1, v));
+        return x * x * (3 - 2 * x);
+      };
+
+      const phase = ((time / Math.max(0.01, loopDuration)) % 1 + 1) % 1;
+      const burst = smooth((phase - 0.25) / 0.23);
+      const collapse = smooth((phase - 0.64) / 0.24);
+      const explosion = burst * (1 - collapse);
+
+      const revolutions = Math.max(1, Math.round(spinSpeed * 3));
+      const spin = phase * TAU * revolutions;
+      const cs = Math.cos(spin);
+      const sn = Math.sin(spin);
+      const ct = Math.cos(ringTilt);
+      const st = Math.sin(ringTilt);
+
+      for (let i = 0; i < COUNT; i++) {
+        const h1 = (i * 0.61803398875) % 1;
+        const h2 = (i * 0.75487766625) % 1;
+        const h3 = (i * 0.569840291) % 1;
+        const h4 = (i * 0.438579021) % 1;
+        const h5 = (i * 0.328173921) % 1;
+        const h6 = (i * 0.219471983) % 1;
+
+        const fraction = i / Math.max(1, COUNT);
+        const isPlanet = fraction < 0.60;
+        const isRing = fraction >= 0.60 && fraction < 0.94;
+        const isDust = fraction >= 0.94;
+
+        const sphereU = h1 * 2 - 1;
+        const sphereAngle = h2 * TAU;
+        const sphereR = Math.sqrt(Math.max(0, 1 - sphereU * sphereU));
+        const sx = sphereR * Math.cos(sphereAngle);
+        const sy = sphereU;
+        const sz = sphereR * Math.sin(sphereAngle);
+
+        const terrain =
+          Math.sin(sphereAngle * 11 + sphereU * 8) * 0.015 +
+          Math.cos(sphereAngle * 23 - sphereU * 16) * 0.008;
+        const surfaceRadius = planetSize * (1 + terrain);
+
+        const rotatedX = sx * cs - sz * sn;
+        const rotatedZ = sx * sn + sz * cs;
+        const planetX = rotatedX * surfaceRadius;
+        const planetY = sy * surfaceRadius;
+        const planetZ = rotatedZ * surfaceRadius;
+
+        const innerRadius = planetSize * 1.18;
+        const outerRadius = planetSize * ringWidth;
+        const ringRadius = Math.sqrt(
+          innerRadius * innerRadius +
+          h1 * (outerRadius * outerRadius - innerRadius * innerRadius)
+        );
+        const ringAngle = h2 * TAU + spin;
+        const rx = Math.cos(ringAngle) * ringRadius;
+        const ry = Math.sin(ringAngle) * ringRadius;
+        const rz = (h3 - 0.5) * 0.65;
+
+        const ringX = rx;
+        const ringY = ry * ct - rz * st;
+        const ringZ = ry * st + rz * ct;
+
+        const ringBands = Math.sin(ringRadius * 2.8) * Math.cos(ringRadius * 9.5);
+        const ringGap = Math.sin(ringRadius * 0.47);
+        const ringDensity = 0.65 + ringBands * 0.2 + ringGap * 0.15;
+
+        const haloRadius = planetSize * (1.35 + h1 * (ringWidth - 0.6));
+        const haloAngle = h2 * TAU + spin;
+        const haloX = Math.cos(haloAngle) * haloRadius;
+        const haloY = Math.sin(haloAngle) * haloRadius * ct;
+        const haloZ = Math.sin(haloAngle) * haloRadius * st + (h3 - 0.5) * 12;
+
+        const coreX = isPlanet ? planetX : (isRing ? ringX : haloX);
+        const coreY = isPlanet ? planetY : (isRing ? ringY : haloY);
+        const coreZ = isPlanet ? planetZ : (isRing ? ringZ : haloZ);
+
+        const directionZ = h3 * 2 - 1;
+        const directionAngle = h4 * TAU;
+        const directionR = Math.sqrt(Math.max(0, 1 - directionZ * directionZ));
+        const dx = Math.cos(directionAngle) * directionR;
+        const dy = Math.sin(directionAngle) * directionR;
+        const dz = directionZ;
+
+        const distance = blastRadius * (0.3 + Math.pow(h5, 0.7) * 1.4);
+        const swirl = explosion * (3.5 + h6 * 6);
+        const cw = Math.cos(swirl);
+        const sw = Math.sin(swirl);
+        const spiralX = dx * cw - dy * sw;
+        const spiralY = dx * sw + dy * cw;
+
+        const noiseX = Math.sin(h1 * 79 + phase * TAU) * Math.cos(h3 * 43 - phase * TAU);
+        const noiseY = Math.sin(h2 * 67 - phase * TAU) * Math.cos(h4 * 89 + phase * TAU);
+        const noiseZ = Math.sin(h5 * 97 + phase * TAU) * Math.cos(h6 * 53 - phase * TAU);
+
+        let px = coreX + spiralX * distance * explosion + noiseX * turbulence * explosion * 8;
+        let py = coreY + spiralY * distance * explosion + noiseY * turbulence * explosion * 8;
+        let pz = coreZ + dz * distance * explosion * 0.85 + noiseZ * turbulence * explosion * 8;
+
+        const spiralArm = Math.sin(h2 * 18 + phase * TAU * 2) * explosion * 5;
+        px += spiralX * spiralArm;
+        py += spiralY * spiralArm;
+
+        const breathing = Math.sin(phase * TAU + h2 * 15) * 0.12 * (1 - explosion);
+        px += sx * breathing;
+        py += sy * breathing;
+        pz += sz * breathing;
+
+        target.set(px, py, pz);
+        targets[i].copy(target);
+        positions[i].lerp(targets[i], 0.12);
+
+        const planetaryBands = Math.sin(sphereU * 19 + sphereAngle * 2) * Math.cos(sphereU * 7);
+        const planetaryClouds = Math.sin(sphereU * 39 + sphereAngle * 11);
+
+        let planetHue = 0.61 + planetaryBands * 0.045 + planetaryClouds * 0.018;
+        let planetSat = 0.48 + h4 * 0.28;
+        let planetLight = 0.24 + planetaryBands * 0.11 + h5 * 0.11 + Math.pow(1 - Math.abs(sz), 5) * 0.16;
+
+        const ringHue = 0.59 + ringBands * 0.025;
+        const ringSat = 0.10 + h3 * 0.18;
+        const ringLight = 0.39 + ringBands * 0.15 + h4 * 0.2;
+
+        const haloHue = 0.61;
+        const haloSat = 0.22;
+        const haloLight = 0.45 + h5 * 0.35;
+
+        let hue = isPlanet ? planetHue : (isRing ? ringHue : haloHue);
+        let saturation = isPlanet ? planetSat : (isRing ? ringSat : haloSat);
+        let lightness = isPlanet ? planetLight : (isRing ? ringLight : haloLight);
+
+        const plasmaHue = 0.58 + h3 * 0.22;
+        const plasmaSat = 0.25 + h4 * 0.65;
+        const plasmaLight = 0.55 + h5 * 0.4;
+
+        hue = hue * (1 - explosion) + plasmaHue * explosion;
+        saturation = saturation * (1 - explosion) + plasmaSat * explosion;
+        lightness = lightness * (1 - explosion) + plasmaLight * explosion;
+
+        const sparkle = Math.pow(Math.max(0, Math.sin(phase * TAU * 6 + h4 * 100)), 12);
+        lightness += sparkle * explosion * 0.12 * brightness;
+
+        color.setHSL(
+          Math.max(0, Math.min(1, hue)),
+          Math.max(0, Math.min(1, saturation)),
+          Math.max(0.02, Math.min(0.98, lightness))
+        );
+
+        const baseSize = isPlanet ? 0.72 : (isRing ? 0.46 : 0.25);
+        const cosmicDustSize = 0.16 + h5 * 0.42 + sparkle * 0.45;
+        scales[i] = baseSize * (1 - explosion) + cosmicDustSize * explosion;
+
+        const dustOpacity = 0.42 + h2 * 0.48;
+        let opacity = 0.95 * (1 - explosion) + dustOpacity * explosion;
+        if (isRing) opacity *= Math.max(0.2, ringDensity);
+        if (isDust) opacity *= 0.48;
+        opacities[i] = Math.max(0, Math.min(1, opacity));
+
+        if (gpuError) {
+          dummy.position.copy(positions[i]);
+        } else {
+          dummy.position.set(0, 0, 0);
+        }
+        dummy.rotation.set(0, 0, 0);
+        dummy.updateMatrix();
+        instancedMesh.setMatrixAt(i, dummy.matrix);
+        instancedMesh.setColorAt(i, color);
+      }
+
+      instancedMesh.instanceMatrix.needsUpdate = true;
+      instancedMesh.instanceColor.needsUpdate = true;
+      geometry.attributes.instanceScale.needsUpdate = true;
+      geometry.attributes.instanceOpacity.needsUpdate = true;
+
+      if (!gpuError) {
+        updateGPGPUTargets();
+        velocityUniforms.uTime.value = time;
+        velocityUniforms.uDeltaTime.value = delta;
+        gpuCompute.compute();
+        const posTexture = gpuCompute.getCurrentRenderTarget(positionVariable).texture;
+        if (material.userData.shader) {
+          material.userData.shader.uniforms.texturePosition.value = posTexture;
+          material.userData.shader.uniforms.gpgpuEnabled.value = 1.0;
+        }
+      } else if (material.userData.shader) {
+        material.userData.shader.uniforms.gpgpuEnabled.value = 0.0;
+      }
+
+      composer.render(delta);
+    }
+
+    animate();
+
+    window.addEventListener('resize', () => {
+      const { w, h } = getSize();
+      camera.aspect = w / h;
+      camera.updateProjectionMatrix();
+      renderer.setSize(w, h);
+      composer.setSize(w, h);
+      bloomPass.resolution.set(w, h);
+    });
+  </script>
+</body>
+</html>
 
